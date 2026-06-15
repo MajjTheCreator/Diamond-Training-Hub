@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resgatador de Leads | Diamond Training Hub</title>
+  <link rel="stylesheet" href="/assets/css/legacy.css">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <style>
+    .profile-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      min-height: 380px;
+    }
+
+    .profile-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      transition: opacity 0.35s ease;
+      opacity: 0;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .profile-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .profile-card:hover::after {
+      opacity: 1;
+    }
+
+    .profile-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* MCMV Card */
+    .profile-card.mcmv {
+      background: linear-gradient(145deg, #0A1628 0%, #0D1F3C 50%, #0A2040 100%);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      box-shadow: 0 8px 40px rgba(59, 130, 246, 0.08);
+    }
+
+    .profile-card.mcmv:hover {
+      border-color: rgba(59, 130, 246, 0.5);
+      box-shadow: 0 20px 60px rgba(59, 130, 246, 0.15);
+    }
+
+    .profile-card.mcmv .profile-accent { color: #60A5FA; }
+    .profile-card.mcmv .profile-icon-bg {
+      background: rgba(59, 130, 246, 0.12);
+      border-color: rgba(59, 130, 246, 0.25);
+    }
+    .profile-card.mcmv .profile-tag {
+      background: rgba(59, 130, 246, 0.12);
+      border-color: rgba(59, 130, 246, 0.25);
+      color: #60A5FA;
+    }
+    .profile-card.mcmv .profile-cta {
+      background: linear-gradient(135deg, #2563EB, #1D4ED8);
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.35);
+    }
+    .profile-card.mcmv .profile-glow {
+      background: radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.12) 0%, transparent 60%);
+    }
+
+    /* Médio Padrão Card */
+    .profile-card.medio {
+      background: linear-gradient(145deg, #121A0A 0%, #1A2810 50%, #142210 100%);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      box-shadow: 0 8px 40px rgba(34, 197, 94, 0.08);
+    }
+
+    .profile-card.medio:hover {
+      border-color: rgba(34, 197, 94, 0.5);
+      box-shadow: 0 20px 60px rgba(34, 197, 94, 0.15);
+    }
+
+    .profile-card.medio .profile-accent { color: #4ADE80; }
+    .profile-card.medio .profile-icon-bg {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.25);
+    }
+    .profile-card.medio .profile-tag {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.25);
+      color: #4ADE80;
+    }
+    .profile-card.medio .profile-cta {
+      background: linear-gradient(135deg, #16A34A, #15803D);
+      box-shadow: 0 4px 20px rgba(22, 163, 74, 0.35);
+    }
+    .profile-card.medio .profile-glow {
+      background: radial-gradient(circle at 80% 20%, rgba(34, 197, 94, 0.12) 0%, transparent 60%);
+    }
+
+    /* Alto Padrão Card */
+    .profile-card.alto {
+      background: linear-gradient(145deg, #1A1200 0%, #261A00 50%, #201500 100%);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      box-shadow: 0 8px 40px rgba(251, 191, 36, 0.08);
+    }
+
+    .profile-card.alto:hover {
+      border-color: rgba(251, 191, 36, 0.5);
+      box-shadow: 0 20px 60px rgba(251, 191, 36, 0.15);
+    }
+
+    .profile-card.alto .profile-accent { color: #FCD34D; }
+    .profile-card.alto .profile-icon-bg {
+      background: rgba(251, 191, 36, 0.1);
+      border-color: rgba(251, 191, 36, 0.25);
+    }
+    .profile-card.alto .profile-tag {
+      background: rgba(251, 191, 36, 0.1);
+      border-color: rgba(251, 191, 36, 0.25);
+      color: #FCD34D;
+    }
+    .profile-card.alto .profile-cta {
+      background: linear-gradient(135deg, #D97706, #B45309);
+      box-shadow: 0 4px 20px rgba(217, 119, 6, 0.35);
+    }
+    .profile-card.alto .profile-glow {
+      background: radial-gradient(circle at 80% 20%, rgba(251, 191, 36, 0.1) 0%, transparent 60%);
+    }
+
+    .profile-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .profile-icon-bg {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      border: 1px solid;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .profile-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 4px;
+    }
+
+    .profile-name {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #F8FAFC;
+      margin: 0;
+    }
+
+    .profile-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .profile-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 30px;
+      border: 1px solid;
+    }
+
+    .profile-description {
+      font-size: 0.9rem;
+      color: #94A3B8;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .profile-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #CBD5E1;
+    }
+
+    .highlight-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .profile-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.03em;
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+      margin-top: auto;
+    }
+
+    .profile-cta:hover {
+      filter: brightness(1.1);
+      transform: scale(1.02);
+    }
+
+    .profile-cta svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    .rescuer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+    }
+
+    .page-hero-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: rgba(0, 191, 255, 0.1);
+      border: 1px solid rgba(0, 191, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .page-hero-icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--color-brand-cyan);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .info-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 20px;
+      background: rgba(0, 191, 255, 0.04);
+      border: 1px solid rgba(0, 191, 255, 0.12);
+      border-radius: 14px;
+      margin-bottom: 2rem;
+    }
+
+    .info-banner svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--color-brand-cyan);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .info-banner p {
+      font-size: 0.85rem;
+      color: #94A3B8;
+      line-height: 1.6;
+      margin: 0;
+    }
+  </style>
+  <link rel="icon" href="/assets/images/favicon-32x32.png" type="image/png">
+  <meta name="description" content="Diamond Training Hub - Hub central para scripts de vendas e resgate de leads.">
+</head>
+<body>
+  <div id="loading-screen" class="loading-screen">
+    <div class="diamond-loader"></div>
+  </div>
+  <div class="app-container">
+    <div id="sidebar-container"></div>
+    <main class="main-content">
+      <div id="header-container"></div>
+      <div class="content-wrapper animate-fade-in-up">
+
+        <!-- Hero -->
+        <div style="display:flex; align-items:flex-start; gap:1.25rem; margin-bottom:1.5rem;">
+          <div class="page-hero-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <div>
+            <h1 style="font-size:2rem; font-weight:800; color:#F8FAFC; margin:0 0 8px 0;">Resgatador de Leads</h1>
+            <p style="color:#94A3B8; font-size:1rem; line-height:1.6; margin:0;">Selecione o perfil do lead que você precisa resgatar. Cada módulo possui sequências de mensagens otimizadas para o contexto e linguagem de cada público.</p>
+          </div>
+        </div>
+
+        <!-- Info Banner -->
+        <div class="info-banner">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <p>A linguagem, urgência e argumentos mudam completamente entre os perfis. Leads MCMV respondem a segurança e facilidade. Médio padrão responde a qualidade de vida. Alto padrão responde a exclusividade e rentabilidade.</p>
+        </div>
+
+        <!-- Grid de Perfis -->
+        <div class="rescuer-grid">
+
+          <!-- MCMV -->
+          <a href="/lead-rescuer/mcmv.html" class="profile-card mcmv">
+            <div class="profile-glow"></div>
+            <div>
+              <div class="profile-icon-bg">🏠</div>
+            </div>
+            <div>
+              <div class="profile-label">Programa Governamental</div>
+              <h2 class="profile-name">Minha Casa<br>Minha Vida</h2>
+            </div>
+            <div class="profile-tags">
+              <span class="profile-tag">Subsidiado</span>
+              <span class="profile-tag">Primeiro Imóvel</span>
+              <span class="profile-tag">FGTS</span>
+            </div>
+            <p class="profile-description">Scripts focados em segurança, facilidade de aprovação e conquista do sonho da casa própria. Linguagem acessível e emocional.</p>
+            <div class="profile-highlights">
+              <div class="highlight-item">
+                <div class="highlight-dot" style="background:#60A5FA;"></div>
+                <span>Abordagens com foco em aprovação e subsídio</span>
+              </div>
+              <div class="highlight-item">
+                <div class="highlight-dot" style="background:#60A5FA;"></div>
+                <span>Quebra de objeções sobre renda e documentação</span>
+              </div>
+              <div class="highlight-item">
+                <div class="highlight-dot" style="background:#60A5FA;"></div>
+                <span>Urgência baseada em prazos e disponibilidade</span>
+              </div>
+            </div>
+            <div class="profile-cta">
+              Acessar Sequências MCMV
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+
+          <!-- Médio Padrão -->
+          <a href="/lead-rescuer/medio-padrao.html" class="profile-card medio">
+            <div class="profile-glow"></div>
+            <div>
+              <div class="profile-icon-bg">🏡</div>
+            </div>
+            <div>
+              <div class="profile-label">Segmento Residencial</div>
+              <h2 class="profile-name">Médio<br>Padrão</h2>
+            </div>
+            <div class="profile-tags">
+              <span class="profile-tag">Qualidade de Vida</span>
+              <span class="profile-tag">Lazer</span>
+              <span class="profile-tag">Localização</span>
+            </div>
+            <p class="profile-description">Scripts que valorizam conforto, localização estratégica e estilo de vida. Linguagem equilibrada entre razão e emoção.</p>
+            <div class="profile-highlights">
+              <div class="highlight-item">
+                <div class="highlight-dot" style="background:#4ADE80;"></div>
+                <span>Foco em diferenciais do empreendimento</span>
+              </div>
+              <div class="highlight-item">
+                <div class="highlight-dot" style="background:#4ADE80;"></div>
+                <span>Argumentos de localização e infraestrutura</span>
+              </div>
+              <div class="highlight-item">
+                <div class="highlight-dot" style="background:#4ADE80;"></div>
+                <span>Comparativos de custo-benefício e valorização</span>
+              </div>
+            </div>
+            <div class="profile-cta">
+              Acessar Sequências Médio Padrão
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+
+          <!-- Alto Padrão -->
+          <a href="/lead-rescuer/alto-padrao.html" class="profile-card alto">
+            <div class="profile-glow"></div>
+            <div>
+              <div class="profile-icon-bg">🏰</div>
+            </div>
+            <div>
+              <div class="profile-label">Segmento Premium</div>
+              <h2 class="profile-name">Alto<br>Padrão</h2>
+            </div>
+            <div class="profile-tags">
+              <span class="profile-tag">Exclusividade</span>
+              <span class="profile-tag">Investimento</span>
+              <span class="profile-tag">Luxo</span>
+            </div>
+            <p class="profile-description">Scripts sofisticados que falam de exclusividade, rentabilidade e status. Linguagem de consultoria, não de venda.</p>
+            <div class="profile-highlights">
+              <div class="highlight-item">
+                <div class="highlight-dot" style="background:#FCD34D;"></div>
+                <span>Abordagem de assessoria e oportunidade única</span>
+              </div>
+              <div class="highlight-item">
+                <div class="highlight-dot" style="background:#FCD34D;"></div>
+                <span>Argumentos de valorização e ROI</span>
+              </div>
+              <div class="highlight-item">
+                <div class="highlight-dot" style="background:#FCD34D;"></div>
+                <span>Escassez real com dados e números</span>
+              </div>
+            </div>
+            <div class="profile-cta">
+              Acessar Sequências Alto Padrão
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

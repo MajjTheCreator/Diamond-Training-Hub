@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etapa 2: Sondagem | Diamond Training Hub</title>
+  <link rel="stylesheet" href="/assets/css/legacy.css">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="icon" href="/assets/images/favicon-32x32.png" type="image/png">
+  <meta name="description" content="Diamond Training Hub - Hub central para scripts de vendas e resgate de leads.">
+</head>
+
+<body>
+  <div id="loading-screen" class="loading-screen">
+    <div class="diamond-loader"></div>
+  </div>
+  <div class="app-container">
+    <div id="sidebar-container"></div>
+    <main class="main-content">
+      <div id="header-container"></div>
+      <div class="content-wrapper animate-fade-in-up">
+        <a class="mb-8 text-sm text-muted transition-colors items-center font-medium inline-flex hover:text-primary duration-200"
+          data-discover="true" href="/sales-scripts/"><svg
+            class="h-4 w-4 lucide lucide-arrow-left mr-2" fill="none" height="24" stroke="currentColor"
+            stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="m12 19-7-7 7-7"></path>
+            <path d="M19 12H5"></path>
+          </svg>Voltar para Scripts de Vendas</a>
+        <div class="max-w-3xl mb-10">
+          <div class="items-center flex gap-4 mb-4">
+            <div class="text-primary bg-primary/10 flex justify-center items-center w-12 rounded-xl h-12"><svg
+                class="h-6 lucide lucide-search w-6" fill="none" height="24" stroke="currentColor"
+                stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"
+                xmlns="http://www.w3.org/2000/svg">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg></div>
+            <h1 class="md:text-4xl text-3xl font-bold">Etapa 2 — Sondagem</h1>
+          </div>
+          <p class="text-muted text-lg">A sondagem é o coração da venda. É aqui que você descobre o que o cliente
+            realmente quer comprar, para poder oferecer exatamente isso.</p>
+        </div>
+        <div
+          class="bg-amber-50 border-amber-200 mb-12 p-6 shadow-sm border dark:border-amber-900/50 dark:bg-amber-950/20 rounded-2xl md:p-8">
+          <div class="mb-6 items-center flex gap-3"><svg
+              class="dark:text-amber-500 h-6 text-amber-600 w-6 lucide lucide-circle-alert" fill="none" height="24"
+              stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"
+              width="24" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" x2="12" y1="8" y2="12"></line>
+              <line x1="12" x2="12.01" y1="16" y2="16"></line>
+            </svg>
+            <h2 class="dark:text-amber-400 text-amber-900 font-bold text-2xl">Regras Obrigatórias da Sondagem</h2>
+          </div>
+          <div class="grid-cols-1 grid md:grid-cols-2 gap-4">
+            <div class="gap-3 flex items-start"><svg
+                class="dark:text-amber-500 w-5 lucide-circle-check text-amber-600 lucide h-5 mt-0.5 shrink-0"
+                fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <p class="leading-relaxed text-amber-900/80 dark:text-amber-200/80 font-medium">Nunca faça duas perguntas
+                na mesma mensagem.</p>
+            </div>
+            <div class="gap-3 flex items-start"><svg
+                class="dark:text-amber-500 w-5 lucide-circle-check text-amber-600 lucide h-5 mt-0.5 shrink-0"
+                fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <p class="leading-relaxed text-amber-900/80 dark:text-amber-200/80 font-medium">Nunca mande áudio na
+                sondagem (a menos que o lead mande primeiro).</p>
+            </div>
+            <div class="gap-3 flex items-start"><svg
+                class="dark:text-amber-500 w-5 lucide-circle-check text-amber-600 lucide h-5 mt-0.5 shrink-0"
+                fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <p class="leading-relaxed text-amber-900/80 dark:text-amber-200/80 font-medium">Nunca responda uma
+                pergunta do lead sem devolver outra pergunta no final.</p>
+            </div>
+            <div class="gap-3 flex items-start"><svg
+                class="dark:text-amber-500 w-5 lucide-circle-check text-amber-600 lucide h-5 mt-0.5 shrink-0"
+                fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <p class="leading-relaxed text-amber-900/80 dark:text-amber-200/80 font-medium">Se o lead for
+                monossilábico (responder só "sim" ou "não"), mude o ângulo da pergunta.</p>
+            </div>
+            <div class="gap-3 flex items-start"><svg
+                class="dark:text-amber-500 w-5 lucide-circle-check text-amber-600 lucide h-5 mt-0.5 shrink-0"
+                fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <p class="leading-relaxed text-amber-900/80 dark:text-amber-200/80 font-medium">O objetivo da sondagem não
+                é descobrir se ele tem dinheiro, é descobrir o que ele quer resolver.</p>
+            </div>
+            <div class="gap-3 flex items-start"><svg
+                class="dark:text-amber-500 w-5 lucide-circle-check text-amber-600 lucide h-5 mt-0.5 shrink-0"
+                fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <p class="leading-relaxed text-amber-900/80 dark:text-amber-200/80 font-medium">Quem faz as perguntas,
+                domina a conversa.</p>
+            </div>
+            <div class="gap-3 flex items-start"><svg
+                class="dark:text-amber-500 w-5 lucide-circle-check text-amber-600 lucide h-5 mt-0.5 shrink-0"
+                fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <p class="leading-relaxed text-amber-900/80 dark:text-amber-200/80 font-medium">Se você não sabe o motivo
+                da compra, você não tem como vender.</p>
+            </div>
+          </div>
+        </div>
+        <div class="grid-cols-1 lg:gap-8 md:grid-cols-2 grid lg:grid-cols-3 gap-6">
+          <div class="h-full">
+            <div
+              class="flex-col duration-300 flex shadow-sm border-border h-full bg-card border hover:shadow-md rounded-2xl transition-shadow overflow-hidden">
+              <div class="flex-1 flex-col flex p-6 md:p-8">
+                <h3 class="text-sm text-muted font-bold tracking-wider uppercase mb-4">SONDAGEM 1 — PERMISSÃO + CONTROLE
+                </h3>
+                <div class="relative p-4 bg-muted/50 group rounded-xl mb-6">
+                  <div class="gap-3 flex items-start"><svg
+                      class="text-muted w-5 lucide h-5 mt-0.5 shrink-0 lucide-message-square" fill="none" height="24"
+                      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <div class="whitespace-pre-wrap leading-relaxed text-base"><span>[Nome], para eu não te mandar um
+                        monte de opções que não tem nada a ver com o que você quer… me conta rápido: o que é inegociável
+                        para você nesse imóvel?</span></div>
+                  </div>
+                </div>
+                <div class="space-y-5 flex-1">
+                  <div>
+                    <div class="items-center flex mb-2 gap-2"><svg class="h-4 text-primary lucide-target w-4 lucide"
+                        fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <circle cx="12" cy="12" r="6"></circle>
+                        <circle cx="12" cy="12" r="2"></circle>
+                      </svg>
+                      <h4 class="text-sm font-bold">Explicação Estratégica</h4>
+                    </div>
+                    <p class="text-sm text-muted leading-relaxed">Você pede permissão para ajudar e já assume o controle
+                      fazendo a primeira pergunta de qualificação.</p>
+                  </div>
+                  <div>
+                    <div class="items-center flex mb-2 gap-2"><svg
+                        class="h-4 lucide-brain-circuit text-primary w-4 lucide" fill="none" height="24"
+                        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z">
+                        </path>
+                        <path d="M9 13a4.5 4.5 0 0 0 3-4"></path>
+                        <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"></path>
+                        <path d="M3.477 10.896a4 4 0 0 1 .585-.396"></path>
+                        <path d="M6 18a4 4 0 0 1-1.967-.516"></path>
+                        <path d="M12 13h4"></path>
+                        <path d="M12 18h6a2 2 0 0 1 2 2v1"></path>
+                        <path d="M12 8h8"></path>
+                        <path d="M16 8V5a2 2 0 0 1 2-2"></path>
+                        <circle cx="16" cy="13" r=".5"></circle>
+                        <circle cx="18" cy="3" r=".5"></circle>
+                        <circle cx="20" cy="21" r=".5"></circle>
+                        <circle cx="20" cy="8" r=".5"></circle>
+                      </svg>
+                      <h4 class="text-sm font-bold">Padrão Psicológico</h4>
+                    </div>
+                    <p class="text-sm text-muted leading-relaxed">Reciprocidade, Foco no benefício do cliente</p>
+                  </div>
+                  <div class="rounded-lg p-4 bg-primary/5 mt-auto">
+                    <div class="items-center flex mb-2 gap-2"><svg class="h-4 text-primary w-4 lucide lucide-lightbulb"
+                        fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5">
+                        </path>
+                        <path d="M9 18h6"></path>
+                        <path d="M10 22h4"></path>
+                      </svg>
+                      <h4 class="text-sm text-primary font-bold">Insight do Pai dos Leads</h4>
+                    </div>
+                    <p class="text-sm leading-relaxed font-medium italic text-primary/80">"O lead adora falar do que ele
+                      quer, ele só odeia quando você tenta empurrar o que você tem."</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-auto pt-0 p-6 md:p-8"><button
+                  class="hover:bg-primary/90 px-4 text-primary-foreground flex justify-center active:scale-[0.98] items-center font-medium transition-all rounded-xl bg-primary w-full py-3 duration-200 gap-2"><svg
+                    class="lucide-copy lucide h-5 w-5" fill="none" height="24" stroke="currentColor"
+                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>Copiar Mensagem</button></div>
+            </div>
+          </div>
+          <div class="h-full">
+            <div
+              class="flex-col duration-300 flex shadow-sm border-border h-full bg-card border hover:shadow-md rounded-2xl transition-shadow overflow-hidden">
+              <div class="flex-1 flex-col flex p-6 md:p-8">
+                <h3 class="text-sm text-muted font-bold tracking-wider uppercase mb-4">SONDAGEM 2 — PERSONALIZAÇÃO</h3>
+                <div class="relative p-4 bg-muted/50 group rounded-xl mb-6">
+                  <div class="gap-3 flex items-start"><svg
+                      class="text-muted w-5 lucide h-5 mt-0.5 shrink-0 lucide-message-square" fill="none" height="24"
+                      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <div class="whitespace-pre-wrap leading-relaxed text-base"><span>Entendi. E hoje, você está buscando
+                        algo mais para investimento ou para moradia mesmo?</span></div>
+                  </div>
+                </div>
+                <div class="space-y-5 flex-1">
+                  <div>
+                    <div class="items-center flex mb-2 gap-2"><svg class="h-4 text-primary lucide-target w-4 lucide"
+                        fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <circle cx="12" cy="12" r="6"></circle>
+                        <circle cx="12" cy="12" r="2"></circle>
+                      </svg>
+                      <h4 class="text-sm font-bold">Explicação Estratégica</h4>
+                    </div>
+                    <p class="text-sm text-muted leading-relaxed">Pergunta de múltipla escolha simples. Ajuda a
+                      categorizar o lead imediatamente.</p>
+                  </div>
+                  <div>
+                    <div class="items-center flex mb-2 gap-2"><svg
+                        class="h-4 lucide-brain-circuit text-primary w-4 lucide" fill="none" height="24"
+                        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z">
+                        </path>
+                        <path d="M9 13a4.5 4.5 0 0 0 3-4"></path>
+                        <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"></path>
+                        <path d="M3.477 10.896a4 4 0 0 1 .585-.396"></path>
+                        <path d="M6 18a4 4 0 0 1-1.967-.516"></path>
+                        <path d="M12 13h4"></path>
+                        <path d="M12 18h6a2 2 0 0 1 2 2v1"></path>
+                        <path d="M12 8h8"></path>
+                        <path d="M16 8V5a2 2 0 0 1 2-2"></path>
+                        <circle cx="16" cy="13" r=".5"></circle>
+                        <circle cx="18" cy="3" r=".5"></circle>
+                        <circle cx="20" cy="21" r=".5"></circle>
+                        <circle cx="20" cy="8" r=".5"></circle>
+                      </svg>
+                      <h4 class="text-sm font-bold">Padrão Psicológico</h4>
+                    </div>
+                    <p class="text-sm text-muted leading-relaxed">Facilidade cognitiva, Categorização</p>
+                  </div>
+                  <div class="rounded-lg p-4 bg-primary/5 mt-auto">
+                    <div class="items-center flex mb-2 gap-2"><svg class="h-4 text-primary w-4 lucide lucide-lightbulb"
+                        fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5">
+                        </path>
+                        <path d="M9 18h6"></path>
+                        <path d="M10 22h4"></path>
+                      </svg>
+                      <h4 class="text-sm text-primary font-bold">Insight do Pai dos Leads</h4>
+                    </div>
+                    <p class="text-sm leading-relaxed font-medium italic text-primary/80">"Perguntas abertas demais
+                      travam o lead. Dê opções para ele escolher."</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-auto pt-0 p-6 md:p-8"><button
+                  class="hover:bg-primary/90 px-4 text-primary-foreground flex justify-center active:scale-[0.98] items-center font-medium transition-all rounded-xl bg-primary w-full py-3 duration-200 gap-2"><svg
+                    class="lucide-copy lucide h-5 w-5" fill="none" height="24" stroke="currentColor"
+                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>Copiar Mensagem</button></div>
+            </div>
+          </div>
+          <div class="h-full">
+            <div
+              class="flex-col duration-300 flex shadow-sm border-border h-full bg-card border hover:shadow-md rounded-2xl transition-shadow overflow-hidden">
+              <div class="flex-1 flex-col flex p-6 md:p-8">
+                <h3 class="text-sm text-muted font-bold tracking-wider uppercase mb-4">SONDAGEM 3 — CONTEXTO DE VIDA
+                </h3>
+                <div class="relative p-4 bg-muted/50 group rounded-xl mb-6">
+                  <div class="gap-3 flex items-start"><svg
+                      class="text-muted w-5 lucide h-5 mt-0.5 shrink-0 lucide-message-square" fill="none" height="24"
+                      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <div class="whitespace-pre-wrap leading-relaxed text-base"><span>Legal. E me tira uma dúvida… você
+                        está buscando mudar de onde você mora hoje por algum motivo específico (espaço, localização,
+                        segurança)?</span></div>
+                  </div>
+                </div>
+                <div class="space-y-5 flex-1">
+                  <div>
+                    <div class="items-center flex mb-2 gap-2"><svg class="h-4 text-primary lucide-target w-4 lucide"
+                        fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <circle cx="12" cy="12" r="6"></circle>
+                        <circle cx="12" cy="12" r="2"></circle>
+                      </svg>
+                      <h4 class="text-sm font-bold">Explicação Estratégica</h4>
+                    </div>
+                    <p class="text-sm text-muted leading-relaxed">Vai direto na dor ou desejo que motiva a compra.</p>
+                  </div>
+                  <div>
+                    <div class="items-center flex mb-2 gap-2"><svg
+                        class="h-4 lucide-brain-circuit text-primary w-4 lucide" fill="none" height="24"
+                        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z">
+                        </path>
+                        <path d="M9 13a4.5 4.5 0 0 0 3-4"></path>
+                        <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"></path>
+                        <path d="M3.477 10.896a4 4 0 0 1 .585-.396"></path>
+                        <path d="M6 18a4 4 0 0 1-1.967-.516"></path>
+                        <path d="M12 13h4"></path>
+                        <path d="M12 18h6a2 2 0 0 1 2 2v1"></path>
+                        <path d="M12 8h8"></path>
+                        <path d="M16 8V5a2 2 0 0 1 2-2"></path>
+                        <circle cx="16" cy="13" r=".5"></circle>
+                        <circle cx="18" cy="3" r=".5"></circle>
+                        <circle cx="20" cy="21" r=".5"></circle>
+                        <circle cx="20" cy="8" r=".5"></circle>
+                      </svg>
+                      <h4 class="text-sm font-bold">Padrão Psicológico</h4>
+                    </div>
+                    <p class="text-sm text-muted leading-relaxed">Investigação de dor, Empatia</p>
+                  </div>
+                  <div class="rounded-lg p-4 bg-primary/5 mt-auto">
+                    <div class="items-center flex mb-2 gap-2"><svg class="h-4 text-primary w-4 lucide lucide-lightbulb"
+                        fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5">
+                        </path>
+                        <path d="M9 18h6"></path>
+                        <path d="M10 22h4"></path>
+                      </svg>
+                      <h4 class="text-sm text-primary font-bold">Insight do Pai dos Leads</h4>
+                    </div>
+                    <p class="text-sm leading-relaxed font-medium italic text-primary/80">"Ninguém compra imóvel. As
+                      pessoas compram a solução para um problema de espaço, segurança ou status."</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-auto pt-0 p-6 md:p-8"><button
+                  class="hover:bg-primary/90 px-4 text-primary-foreground flex justify-center active:scale-[0.98] items-center font-medium transition-all rounded-xl bg-primary w-full py-3 duration-200 gap-2"><svg
+                    class="lucide-copy lucide h-5 w-5" fill="none" height="24" stroke="currentColor"
+                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>Copiar Mensagem</button></div>
+            </div>
+          </div>
+          <div class="h-full">
+            <div
+              class="flex-col duration-300 flex shadow-sm border-border h-full bg-card border hover:shadow-md rounded-2xl transition-shadow overflow-hidden">
+              <div class="flex-1 flex-col flex p-6 md:p-8">
+                <h3 class="text-sm text-muted font-bold tracking-wider uppercase mb-4">SONDAGEM 4 — FILTRO NATURAL</h3>
+                <div class="relative p-4 bg-muted/50 group rounded-xl mb-6">
+                  <div class="gap-3 flex items-start"><svg
+                      class="text-muted w-5 lucide h-5 mt-0.5 shrink-0 lucide-message-square" fill="none" height="24"
+                      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <div class="whitespace-pre-wrap leading-relaxed text-base"><span>Perfeito. Só para eu alinhar as
+                        expectativas aqui… você tem alguma preferência de região ou está aberto a sugestões dentro do
+                        seu perfil?</span></div>
+                  </div>
+                </div>
+                <div class="space-y-5 flex-1">
+                  <div>
+                    <div class="items-center flex mb-2 gap-2"><svg class="h-4 text-primary lucide-target w-4 lucide"
+                        fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <circle cx="12" cy="12" r="6"></circle>
+                        <circle cx="12" cy="12" r="2"></circle>
+                      </svg>
+                      <h4 class="text-sm font-bold">Explicação Estratégica</h4>
+                    </div>
+                    <p class="text-sm text-muted leading-relaxed">Filtra a flexibilidade do lead sem parecer um
+                      interrogatório.</p>
+                  </div>
+                  <div>
+                    <div class="items-center flex mb-2 gap-2"><svg
+                        class="h-4 lucide-brain-circuit text-primary w-4 lucide" fill="none" height="24"
+                        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z">
+                        </path>
+                        <path d="M9 13a4.5 4.5 0 0 0 3-4"></path>
+                        <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"></path>
+                        <path d="M3.477 10.896a4 4 0 0 1 .585-.396"></path>
+                        <path d="M6 18a4 4 0 0 1-1.967-.516"></path>
+                        <path d="M12 13h4"></path>
+                        <path d="M12 18h6a2 2 0 0 1 2 2v1"></path>
+                        <path d="M12 8h8"></path>
+                        <path d="M16 8V5a2 2 0 0 1 2-2"></path>
+                        <circle cx="16" cy="13" r=".5"></circle>
+                        <circle cx="18" cy="3" r=".5"></circle>
+                        <circle cx="20" cy="21" r=".5"></circle>
+                        <circle cx="20" cy="8" r=".5"></circle>
+                      </svg>
+                      <h4 class="text-sm font-bold">Padrão Psicológico</h4>
+                    </div>
+                    <p class="text-sm text-muted leading-relaxed">Alinhamento de expectativas, Flexibilidade</p>
+                  </div>
+                  <div class="rounded-lg p-4 bg-primary/5 mt-auto">
+                    <div class="items-center flex mb-2 gap-2"><svg class="h-4 text-primary w-4 lucide lucide-lightbulb"
+                        fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5">
+                        </path>
+                        <path d="M9 18h6"></path>
+                        <path d="M10 22h4"></path>
+                      </svg>
+                      <h4 class="text-sm text-primary font-bold">Insight do Pai dos Leads</h4>
+                    </div>
+                    <p class="text-sm leading-relaxed font-medium italic text-primary/80">"Se o lead é inflexível na
+                      região, você já sabe o nível de dificuldade da venda."</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-auto pt-0 p-6 md:p-8"><button
+                  class="hover:bg-primary/90 px-4 text-primary-foreground flex justify-center active:scale-[0.98] items-center font-medium transition-all rounded-xl bg-primary w-full py-3 duration-200 gap-2"><svg
+                    class="lucide-copy lucide h-5 w-5" fill="none" height="24" stroke="currentColor"
+                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>Copiar Mensagem</button></div>
+            </div>
+          </div>
+          <div class="h-full">
+            <div
+              class="flex-col duration-300 flex shadow-sm border-border h-full bg-card border hover:shadow-md rounded-2xl transition-shadow overflow-hidden">
+              <div class="flex-1 flex-col flex p-6 md:p-8">
+                <h3 class="text-sm text-muted font-bold tracking-wider uppercase mb-4">SONDAGEM 5 — DESEJO / VISÃO
+                  FUTURA</h3>
+                <div class="relative p-4 bg-muted/50 group rounded-xl mb-6">
+                  <div class="gap-3 flex items-start"><svg
+                      class="text-muted w-5 lucide h-5 mt-0.5 shrink-0 lucide-message-square" fill="none" height="24"
+                      stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <div class="whitespace-pre-wrap leading-relaxed text-base"><span>Se você pudesse desenhar o imóvel
+                        ideal para você hoje, o que não poderia faltar de jeito nenhum?</span></div>
+                  </div>
+                </div>
+                <div class="space-y-5 flex-1">
+                  <div>
+                    <div class="items-center flex mb-2 gap-2"><svg class="h-4 text-primary lucide-target w-4 lucide"
+                        fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <circle cx="12" cy="12" r="6"></circle>
+                        <circle cx="12" cy="12" r="2"></circle>
+                      </svg>
+                      <h4 class="text-sm font-bold">Explicação Estratégica</h4>
+                    </div>
+                    <p class="text-sm text-muted leading-relaxed">Faz o lead visualizar o futuro e te dar a lista exata
+                      do que ele valoriza.</p>
+                  </div>
+                  <div>
+                    <div class="items-center flex mb-2 gap-2"><svg
+                        class="h-4 lucide-brain-circuit text-primary w-4 lucide" fill="none" height="24"
+                        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z">
+                        </path>
+                        <path d="M9 13a4.5 4.5 0 0 0 3-4"></path>
+                        <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"></path>
+                        <path d="M3.477 10.896a4 4 0 0 1 .585-.396"></path>
+                        <path d="M6 18a4 4 0 0 1-1.967-.516"></path>
+                        <path d="M12 13h4"></path>
+                        <path d="M12 18h6a2 2 0 0 1 2 2v1"></path>
+                        <path d="M12 8h8"></path>
+                        <path d="M16 8V5a2 2 0 0 1 2-2"></path>
+                        <circle cx="16" cy="13" r=".5"></circle>
+                        <circle cx="18" cy="3" r=".5"></circle>
+                        <circle cx="20" cy="21" r=".5"></circle>
+                        <circle cx="20" cy="8" r=".5"></circle>
+                      </svg>
+                      <h4 class="text-sm font-bold">Padrão Psicológico</h4>
+                    </div>
+                    <p class="text-sm text-muted leading-relaxed">Visualização, Engajamento emocional</p>
+                  </div>
+                  <div class="rounded-lg p-4 bg-primary/5 mt-auto">
+                    <div class="items-center flex mb-2 gap-2"><svg class="h-4 text-primary w-4 lucide lucide-lightbulb"
+                        fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5">
+                        </path>
+                        <path d="M9 18h6"></path>
+                        <path d="M10 22h4"></path>
+                      </svg>
+                      <h4 class="text-sm text-primary font-bold">Insight do Pai dos Leads</h4>
+                    </div>
+                    <p class="text-sm leading-relaxed font-medium italic text-primary/80">"Quando o lead descreve o
+                      imóvel ideal, ele está te dando o roteiro exato de como vender para ele."</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-auto pt-0 p-6 md:p-8"><button
+                  class="hover:bg-primary/90 px-4 text-primary-foreground flex justify-center active:scale-[0.98] items-center font-medium transition-all rounded-xl bg-primary w-full py-3 duration-200 gap-2"><svg
+                    class="lucide-copy lucide h-5 w-5" fill="none" height="24" stroke="currentColor"
+                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>Copiar Mensagem</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const titleEl = document.getElementById('dynamic-page-title');
+        if (titleEl) titleEl.innerText = 'Scripts de Vendas';
+      }, 100);
+    });
+  </script>
+</body>
+
+</html>

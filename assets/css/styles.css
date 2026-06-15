@@ -1,0 +1,448 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Great+Vibes&display=swap');
+
+:root {
+  /* Cores de fundo */
+  --color-bg-primary:    #050810;
+  --color-bg-secondary:  #0A0F1E;
+  --color-bg-tertiary:   #0D1B3E;
+  --color-bg-card:       #091230;
+
+  /* Cores da marca */
+  --color-brand-cyan:    #00BFFF;
+  --color-brand-light:   #1BE0FF;
+  --color-brand-blue:    #1A4FD6;
+  --color-brand-dark:    #0A35B5;
+
+  /* Cores de texto */
+  --color-text-primary:  #FFFFFF;
+  --color-text-secondary:#CBD5E1;
+  --color-text-muted:    #94A3B8;
+
+  /* Bordas */
+  --color-border:        rgba(0, 191, 255, 0.12);
+  --color-border-active: rgba(0, 191, 255, 0.4);
+
+  /* Gradientes */
+  --gradient-brand:      linear-gradient(135deg, #00BFFF 0%, #1A4FD6 100%);
+  --gradient-bg:         radial-gradient(ellipse at 60% 30%, #0D1B3E 0%, #050810 70%);
+  --gradient-card:       linear-gradient(145deg, #0D1A35 0%, #091230 100%);
+  --gradient-text:       linear-gradient(135deg, #00BFFF 0%, #42A5F5 50%, #1A4FD6 100%);
+
+  /* Sombras/Glow */
+  --glow-sm:   0 0 8px  rgba(0, 191, 255, 0.3);
+  --glow-md:   0 0 20px rgba(0, 191, 255, 0.4), 0 0 40px rgba(26, 79, 214, 0.2);
+  --glow-lg:   0 0 30px rgba(0, 191, 255, 0.5), 0 0 60px rgba(26, 79, 214, 0.3);
+
+  /* Border radius */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  16px;
+  --radius-full: 9999px;
+
+  /* Transições */
+  --transition: 300ms ease;
+  
+  /* Espaçamento */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--color-bg-primary);
+  background-image: var(--gradient-bg);
+  background-attachment: fixed;
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  font-weight: 400;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.875rem; }
+h3 { font-size: 1.5rem; }
+
+a {
+  color: var(--color-brand-cyan);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--color-brand-light);
+}
+
+/* Layout */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.3s ease;
+  margin-left: 280px; /* Sidebar width */
+}
+
+.content-wrapper {
+  padding: var(--space-8);
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+  }
+  .content-wrapper {
+    padding: var(--space-4);
+  }
+}
+
+/* Componentes de UI */
+.btn-primary {
+  background: var(--gradient-brand);
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border-radius: var(--radius-sm);
+  border: none;
+  box-shadow: var(--glow-sm);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.btn-primary:hover {
+  box-shadow: var(--glow-md);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-brand-cyan);
+  border: 1px solid rgba(0, 191, 255, 0.5);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 13px 31px;
+  border-radius: var(--radius-sm);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-brand-cyan);
+  box-shadow: var(--glow-sm);
+  background: rgba(0, 191, 255, 0.05);
+}
+
+.card {
+  background: var(--gradient-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(12px);
+}
+
+.card:hover {
+  border-color: var(--color-border-active);
+  box-shadow: var(--glow-sm);
+  transform: translateY(-4px);
+}
+
+.input-field {
+  background: rgba(13, 27, 62, 0.8);
+  border: 1px solid rgba(0, 191, 255, 0.2);
+  border-radius: var(--radius-sm);
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  padding: 12px 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-brand-cyan);
+  box-shadow: 0 0 0 3px rgba(0, 191, 255, 0.1);
+}
+
+.input-field::placeholder {
+  color: var(--color-text-muted);
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 191, 255, 0.3), transparent);
+  border: none;
+  margin: var(--space-8) 0;
+}
+
+.text-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Utils */
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-6 { margin-bottom: var(--space-6); }
+.mb-8 { margin-bottom: var(--space-8); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-8 { margin-top: var(--space-8); }
+
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 1024px) {
+  .grid-cols-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .grid-cols-2, .grid-cols-3 { grid-template-columns: repeat(1, 1fr); }
+}
+
+.text-muted { color: var(--color-text-muted); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-center { text-align: center; }
+
+/* ========================================= */
+/* REDESIGN DOS CARDS (OBJEÇÕES, ÁUDIOS, ETC) */
+/* ========================================= */
+.bg-card {
+  background: var(--gradient-card) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+  backdrop-filter: blur(12px) !important;
+  transition: all 0.3s ease !important;
+  overflow: visible !important; /* Fix for absolute children */
+}
+
+.bg-card:hover {
+  border-color: var(--color-border-active) !important;
+  box-shadow: var(--glow-md) !important;
+  transform: translateY(-4px) !important;
+}
+
+/* Remover posicionamento absoluto problemático dos badges */
+.bg-card .absolute.-top-3,
+.card .absolute.-top-3 {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  display: inline-flex !important;
+  margin-bottom: 14px !important;
+  transform: none !important;
+  padding: 6px 14px !important;
+  border-radius: var(--radius-sm) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15) !important;
+  white-space: normal !important;
+  height: auto !important;
+  line-height: 1.4 !important;
+}
+
+/* Padronizar as caixas internas (Glassmorphism) */
+.bg-card .p-5, .card .p-5 {
+  padding: 1.5rem !important;
+  border-radius: var(--radius-md) !important;
+  margin-bottom: 1rem !important;
+  position: relative;
+  overflow: visible !important;
+}
+
+/* Cores específicas para os blocos usando Glassmorphism */
+
+/* 1. Objeção (Vermelho/Rose) */
+.bg-card .bg-rose-50\/50, .bg-card .dark\:bg-rose-950\/10, .bg-card [class*="rose-50"] {
+  background: rgba(244, 63, 94, 0.05) !important;
+  border: 1px solid rgba(244, 63, 94, 0.15) !important;
+}
+.bg-card .bg-rose-100 { /* Badge Objeção */
+  background: rgba(244, 63, 94, 0.15) !important;
+  color: #FDA4AF !important;
+  border: 1px solid rgba(244, 63, 94, 0.3) !important;
+}
+
+/* 2. Quebra de Objeção / Positivo (Verde/Emerald) */
+.bg-card .bg-emerald-50\/50, .bg-card .dark\:bg-emerald-950\/10, .bg-card [class*="emerald-50"] {
+  background: rgba(16, 185, 129, 0.05) !important;
+  border: 1px solid rgba(16, 185, 129, 0.15) !important;
+}
+.bg-card .bg-emerald-100 { /* Badge Quebra */
+  background: rgba(16, 185, 129, 0.15) !important;
+  color: #6EE7B7 !important;
+  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+}
+
+/* Textos dentro das caixas */
+.bg-card p.font-semibold {
+  font-size: 16px !important;
+  color: #F8FAFC !important;
+  line-height: 1.6 !important;
+  margin-top: 0 !important;
+}
+
+.bg-card p.text-muted {
+  font-size: 15px !important;
+  color: #CBD5E1 !important;
+  line-height: 1.7 !important;
+  margin-top: 0 !important;
+}
+
+/* Botão "Copiar para WhatsApp" */
+.bg-card button {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+  border: none !important;
+  color: #FFFFFF !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  padding: 14px !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3) !important;
+  transition: all 0.3s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  cursor: pointer !important;
+}
+
+.bg-card button:hover {
+  background: linear-gradient(135deg, #34D399 0%, #10B981 100%) !important;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4) !important;
+  transform: translateY(-2px) !important;
+}
+
+.bg-card button:active {
+  transform: translateY(0) !important;
+}
+
+/* Separação de botões na área inferior */
+.bg-card .mt-auto {
+  margin-top: 1.5rem !important;
+}
+
+/* Animações */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+/* Loading Screen */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease;
+}
+
+.loading-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.diamond-loader {
+  width: 50px;
+  height: 50px;
+  background: var(--gradient-brand);
+  transform: rotate(45deg);
+  animation: pulse 1.5s infinite;
+  box-shadow: var(--glow-lg);
+}
+
+@keyframes pulse {
+  0% { transform: rotate(45deg) scale(0.8); opacity: 0.8; }
+  50% { transform: rotate(45deg) scale(1.1); opacity: 1; box-shadow: var(--glow-md); }
+  100% { transform: rotate(45deg) scale(0.8); opacity: 0.8; }
+}
+
+/* ========================================= */
+/* FIX PARA ÁREAS DE LEITURA (SCRIPTS/AUDIOS) */
+/* ========================================= */
+.bg-muted\/50, 
+.bg-muted\/40, 
+.bg-emerald-50\/50, 
+.dark\:bg-emerald-950\/10 {
+  background: rgba(13, 27, 62, 0.7) !important; /* var(--color-bg-tertiary) com opacidade */
+  border: 1px solid rgba(0, 191, 255, 0.2) !important;
+  color: var(--color-text-primary) !important;
+  box-shadow: inset 0 0 20px rgba(0, 191, 255, 0.05) !important;
+}
+
+/* Forçar a cor do texto nas áreas de script para garantir contraste */
+.whitespace-pre-wrap, 
+.whitespace-pre-wrap span,
+p.md\:text-xl {
+  color: #F8FAFC !important; /* Branco levemente suave para não cansar a vista */
+}
+
+/* Ajustar as badges que ficam no topo dessas caixas */
+.bg-emerald-100 {
+  background: rgba(0, 191, 255, 0.15) !important;
+  color: #00BFFF !important;
+  border: 1px solid rgba(0, 191, 255, 0.3) !important;
+}
